@@ -1,5 +1,6 @@
 # Changelog
 
+- test: SPEC rows cite the test that proves them; feat: make mutants runs an in-repo mutant runner
 - spec: problem, exits, trace table, pipeline, standards
 - test: hand-worked formula, forecast, simulation and trace tests
 - feat: vendored weekly demand extract and fetch script

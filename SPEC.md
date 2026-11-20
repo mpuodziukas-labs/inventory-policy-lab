@@ -26,20 +26,20 @@ Counts are from 10 live US-remote Supply Chain / Inventory / Demand Planning Ana
 
 | Requirement | Seen in | File | Test id | Status |
 |-------------|---------|------|---------|--------|
-| Inventory / safety stock | 10/10 | policy/formulas.py | tests/test_formulas.py::test_eoq_hand_worked_textbook, tests/test_formulas.py::test_safety_stock_worked_example | PROVEN |
+| Inventory / safety stock | 10/10 | policy/formulas.py | `tests/test_formulas.py::test_eoq_hand_worked_textbook`, `tests/test_formulas.py::test_safety_stock_worked_example` | PROVEN |
 | Spreadsheets | 10/10 | none | none | GAP |
-| Forecasting / demand planning: moving average and simple exponential smoothing, rolling-origin backtest, MAE and WAPE per SKU and overall, naive baseline | 9/10 | lab/forecast.py | tests/test_forecast.py::test_ses_hand_worked, tests/test_forecast.py::test_moving_average_hand_worked, tests/test_forecast.py::test_rolling_origin_has_no_lookahead, tests/test_forecast.py::test_wape_hand_worked, tests/test_forecast.py::test_mae_hand_worked, tests/test_hand_worked_pipeline.py::test_per_sku_mae_and_wape_hand_worked, tests/test_hand_worked_pipeline.py::test_overall_wape_hand_worked | PROVEN |
+| Forecasting / demand planning: moving average and simple exponential smoothing, rolling-origin backtest, MAE and WAPE per SKU and overall, naive baseline | 9/10 | lab/forecast.py | `tests/test_forecast.py::test_ses_hand_worked`, `tests/test_forecast.py::test_moving_average_hand_worked`, `tests/test_forecast.py::test_rolling_origin_has_no_lookahead`, `tests/test_forecast.py::test_wape_hand_worked`, `tests/test_forecast.py::test_mae_hand_worked`, `tests/test_hand_worked_pipeline.py::test_per_sku_mae_and_wape_hand_worked`, `tests/test_hand_worked_pipeline.py::test_overall_wape_hand_worked` | PROVEN |
 | Stakeholders / cross-functional (docs/recommendation.md is a written output, no test shows it serves a stakeholder) | 9/10 | none | none | GAP |
-| Communication: written output, numbers tested; no live presentation | 9/10 | docs/recommendation.md | tests/test_report.py::test_recommendation_matches_regenerated_numbers | PARTIAL |
+| Communication: written output, numbers tested; no live presentation | 9/10 | docs/recommendation.md | `tests/test_report.py::test_recommendation_matches_regenerated_numbers` | PARTIAL |
 | Logistics / procurement / supplier management (no supplier data in the source) | 7/10 | none | none | GAP |
 | ERP | 6/10 | none | none | GAP |
-| Dashboards / reporting: static report, inline SVG, no external assets | 6/10 | lab/render.py | tests/test_report.py::test_report_is_static_and_self_contained | PROVEN |
-| Recommendations / insights: numbers regenerated | 5/10 | docs/recommendation.md | tests/test_report.py::test_recommendation_matches_regenerated_numbers | PROVEN |
-| KPIs / metrics: service level, fill rate, stockout weeks, average inventory, turns | 4/10 | policy/simulate.py | tests/test_simulation.py::test_kpis_hand_worked | PROVEN |
-| Root cause analysis: demand variability vs lead-time variability decomposition for SKUs that miss target | 4/10 | lab/rootcause.py | tests/test_rootcause.py::test_variance_decomposition_hand_worked, tests/test_render_misses.py::test_recommendation_with_a_miss_renders_the_table_and_count | PROVEN |
+| Dashboards / reporting: static report, inline SVG, no external assets | 6/10 | lab/render.py | `tests/test_report.py::test_report_is_static_and_self_contained` | PROVEN |
+| Recommendations / insights: numbers regenerated | 5/10 | docs/recommendation.md | `tests/test_report.py::test_recommendation_matches_regenerated_numbers` | PROVEN |
+| KPIs / metrics: service level, fill rate, stockout weeks, average inventory, turns | 4/10 | policy/simulate.py | `tests/test_simulation.py::test_kpis_hand_worked` | PROVEN |
+| Root cause analysis: demand variability vs lead-time variability decomposition for SKUs that miss target | 4/10 | lab/rootcause.py | `tests/test_rootcause.py::test_variance_decomposition_hand_worked`, `tests/test_render_misses.py::test_recommendation_with_a_miss_renders_the_table_and_count` | PROVEN |
 | A BI tool | 4/10 | none | none | GAP |
 | Financial modelling (only holding and ordering cost assumptions are modelled) | 2/10 | none | none | GAP |
-| Data quality: extract checks | 1/10 | tests/test_data_quality.py | tests/test_data_quality.py::test_weekly_demand_checks, tests/test_extract_checks_fixture.py::test_extract_output_passes_the_data_quality_checks_on_a_small_fixture | PROVEN |
+| Data quality: extract checks | 1/10 | tests/test_data_quality.py | `tests/test_data_quality.py::test_weekly_demand_checks`, `tests/test_extract_checks_fixture.py::test_extract_output_passes_the_data_quality_checks_on_a_small_fixture` | PROVEN |
 
 Gaps are never claimed in the README or the report.
 

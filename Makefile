@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: test selftest regen
+.PHONY: test selftest regen mutants
 
 test:
 	$(PY) -m pytest -q -p no:cacheprovider
@@ -10,3 +10,6 @@ selftest:
 
 regen:
 	$(PY) lab/regen.py
+
+mutants:
+	$(PY) mutants.py

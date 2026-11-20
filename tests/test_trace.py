@@ -29,6 +29,7 @@ def test_every_proven_row_names_existing_test_functions():
         if status not in ("PROVEN", "PARTIAL"):
             continue
         for tid in [t.strip() for t in ids.split(",")]:
+            tid = tid.strip("`")
             assert "::" in tid, f"{req}: malformed test id {tid!r}"
             path, func = tid.split("::")
             f = ROOT / path

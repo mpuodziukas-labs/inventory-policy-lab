@@ -10,6 +10,7 @@ A buyer for 40 fast-moving retail SKUs has to decide how much to order, when to 
 make test       # unit tests, hand-worked formula cases, drift test (stdlib + pytest)
 make selftest   # plants a wrong formula, exits 0 only if the simulation check catches it
 make regen      # rebuilds report/index.html, docs/recommendation.md, results/*.csv and the block below
+make mutants    # applies 8 one-line source edits to a temp copy; exits 0 only if the tests fail on every one
 ```
 
 Open `report/index.html` for the static report and read `docs/recommendation.md` for the findings. The data is vendored in `data/`; to rebuild it from the source download see `data/SOURCE.md`.
