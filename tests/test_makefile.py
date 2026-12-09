@@ -108,7 +108,7 @@ def test_regen_recipe_is_exactly_one_plain_command_that_cannot_hide_a_failure():
 
 
 def test_ci_sets_python_up_with_setup_python_v5():
-    assert CI.read_text().count("      - uses: actions/setup-python@v5\n") == 1
+    assert len(re.findall(r"^      - uses: actions/setup-python@[0-9a-f]{40} # v5$", CI.read_text(), re.M)) == 1
 
 
 def test_ci_installs_exactly_pytest():
@@ -117,4 +117,11 @@ def test_ci_installs_exactly_pytest():
 
 
 def test_ci_checks_the_repository_out_with_checkout_v4():
-    assert "uses: actions/checkout@v4\n" in (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    assert re.search(r"uses: actions/checkout@[0-9a-f]{40} # v4$", (ROOT / ".github" / "workflows" / "ci.yml").read_text(), re.M)
+
+
+def test_every_third_party_uses_is_pinned_to_a_sha_with_a_version_comment():
+    uses = [l for p in sorted((ROOT / ".github" / "workflows").glob("*.y*ml")) for l in p.read_text().splitlines() if re.match(r"\s*(-\s*)?uses:", l)]
+    assert uses
+    for l in uses:
+        assert re.search(r"uses:\s*[\w.-]+/[\w./-]+@[0-9a-f]{40} # v\d+\s*$", l), l

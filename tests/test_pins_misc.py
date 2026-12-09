@@ -72,7 +72,7 @@ def ci_lines():
 
 def test_ci_checks_out_the_repo_before_any_run_step():
     lines = ci_lines()
-    checkout = next(i for i, l in enumerate(lines) if re.match(r"\s*-\s*uses:\s*actions/checkout@v\d+\s*$", l))
+    checkout = next(i for i, l in enumerate(lines) if re.match(r"\s*-\s*uses:\s*actions/checkout@[0-9a-f]{40} # v\d+\s*$", l))
     first_run = next(i for i, l in enumerate(lines) if re.match(r"\s*-\s*run:", l))
     assert checkout < first_run
 
