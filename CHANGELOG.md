@@ -1,5 +1,6 @@
 # Changelog
 
+- docs: scoped headline to the 94.0 percent result, added pinned install and Python version, disclosed 2 stale CI tests
 - test: SPEC rows cite the test that proves them; feat: make mutants runs an in-repo mutant runner
 - spec: problem, exits, trace table, pipeline, standards
 - test: hand-worked formula, forecast, simulation and trace tests

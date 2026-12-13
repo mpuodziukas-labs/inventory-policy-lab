@@ -1,16 +1,25 @@
 # Inventory Policy Lab
 
-Proves: reorder point, safety stock and order quantity can be derived from real weekly demand with formulas tested against textbook cases, and checked by a seeded simulation. Verify in 60s: `make test`.
+Checks, on one public retail dataset, a method for deriving reorder point, safety stock and order quantity from weekly demand, with formulas tested against hand-worked textbook cases and a seeded simulation of the result. The simulation shows the method lands near its target, not on it: mean achieved cycle service level is 94.0% against a 95% target, and 9 of 40 SKUs miss by more than the 3-point tolerance (results below). Verify in under a minute: `make test`.
 
 A buyer for 40 fast-moving retail SKUs has to decide how much to order, when to reorder and how much safety stock to hold, without carrying more cash in stock than the service target requires. This lab takes 52 weeks of real demand, forecasts it, derives the economic order quantity, reorder point and safety stock for a 95 percent cycle service target, then replays each policy against thousands of simulated weeks with variable lead time to see whether the target is actually met and which SKUs miss it and why.
 
 ## Run it in 60 seconds
 
+Python 3.10 or newer (CI runs 3.11). Only pytest is needed, installed from a hash-locked file:
+
+```
+python3 -m pip install --require-hashes -r requirements-dev.txt
+make test
+```
+
+All targets:
+
 ```
 make test       # unit tests, hand-worked formula cases, drift test (stdlib + pytest)
 make selftest   # plants a wrong formula, exits 0 only if the simulation check catches it
 make regen      # rebuilds report/index.html, docs/recommendation.md, results/*.csv and the block below
-make mutants    # applies 8 one-line source edits to a temp copy; exits 0 only if the tests fail on every one
+make mutants    # applies 8 one-line source edits to a temp copy; exits 0 only if the tests fail on every one (it first needs a green suite)
 ```
 
 Open `report/index.html` for the static report and read `docs/recommendation.md` for the findings. The data is vendored in `data/`; to rebuild it from the source download see `data/SOURCE.md`.
@@ -61,4 +70,5 @@ Service level sensitivity (all 40 SKUs, assumptions in `config.json`):
 - One year of data is short for seasonal lines; the backtest has 26 test weeks per SKU.
 - There is no supplier data, so supplier performance, procurement terms and logistics cost are not analysed. Only holding and ordering cost assumptions are modelled; there is no wider financial model.
 - Price stands in for unit cost, and lost sales are assumed on a shortage (no backorders).
+- `tests/test_makefile.py` still expects the old unpinned CI install line, so 2 tests fail on this branch and `make mutants` stops at its green-suite control until those tests are updated.
 - The analysis is a worked example on one public dataset, not a connection to any ERP or planning system.
