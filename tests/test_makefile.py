@@ -75,7 +75,8 @@ def test_ci_python_is_at_least_3_10():
 
 
 def test_ci_installs_pytest():
-    assert any(re.fullmatch(r"(python3? -m )?pip install .*\bpytest\b.*", r) for r in ci_runs())
+    assert "pip install --require-hashes -r requirements-dev.txt" in ci_runs()
+    assert re.search(r"^pytest==\S+", (ROOT / "requirements-dev.txt").read_text(), re.M)
 
 
 def test_ci_runs_the_full_suite_the_way_the_makefile_does():
@@ -112,8 +113,9 @@ def test_ci_sets_python_up_with_setup_python_v5():
 
 
 def test_ci_installs_exactly_pytest():
-    assert ci_runs().count("pip install pytest") == 1
-    assert not any(r.startswith("pip install") and r != "pip install pytest" for r in ci_runs())
+    locked = "pip install --require-hashes -r requirements-dev.txt"
+    assert ci_runs().count(locked) == 1
+    assert not any("pip install" in r and r != locked for r in ci_runs())
 
 
 def test_ci_checks_the_repository_out_with_checkout_v4():

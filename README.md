@@ -70,5 +70,4 @@ Service level sensitivity (all 40 SKUs, assumptions in `config.json`):
 - One year of data is short for seasonal lines; the backtest has 26 test weeks per SKU.
 - There is no supplier data, so supplier performance, procurement terms and logistics cost are not analysed. Only holding and ordering cost assumptions are modelled; there is no wider financial model.
 - Price stands in for unit cost, and lost sales are assumed on a shortage (no backorders).
-- `tests/test_makefile.py` still expects the old unpinned CI install line, so 2 tests fail on this branch and `make mutants` stops at its green-suite control until those tests are updated.
 - The analysis is a worked example on one public dataset, not a connection to any ERP or planning system.
