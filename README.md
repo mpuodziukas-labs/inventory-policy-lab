@@ -24,6 +24,12 @@ make mutants    # applies 8 one-line source edits to a temp copy; exits 0 only i
 
 Open `report/index.html` for the static report and read `docs/recommendation.md` for the findings. The data is vendored in `data/`; to rebuild it from the source download see `data/SOURCE.md`.
 
+## Quickstart
+
+```sh
+make test
+```
+
 ## Results
 
 <!-- RESULTS:START -->
