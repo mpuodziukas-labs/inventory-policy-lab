@@ -1,6 +1,6 @@
 # Inventory Policy Lab
 
-Shows, on one public retail dataset, a method for deriving reorder point, safety stock and order quantity from weekly demand, with formulas tested against hand-worked textbook cases and a seeded simulation of the result. The simulation shows the method lands near its target, not on it: mean achieved cycle service level is 94.0% against a 95% target, and 9 of 40 SKUs miss by more than the 3-point tolerance (results below). Run it in under a minute: `make test`.
+Shows: on one public retail dataset, a method for deriving reorder point, safety stock and order quantity from weekly demand, with formulas tested against hand-worked textbook cases and a seeded simulation of the result. The simulation shows the method lands near its target, not on it, mean achieved cycle service level is 94.0% against a 95% target, and 9 of 40 SKUs miss by more than the 3-point tolerance (results below). Run it in under a minute: `make test`.
 
 A buyer for 40 fast-moving retail SKUs has to decide how much to order, when to reorder and how much safety stock to hold, without carrying more cash in stock than the service target requires. This lab takes 52 weeks of real demand, forecasts it, derives the economic order quantity, reorder point and safety stock for a 95 percent cycle service target, then replays each policy against thousands of simulated weeks with variable lead time to see whether the target is actually met and which SKUs miss it and why.
 
