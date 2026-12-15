@@ -38,6 +38,7 @@
 - docs: receipts label each red-first run and the empty regen diff
 ## Unreleased
 - docs: plain wording in README (2026-12-14)
+- docs: SPEC rows name the command that checks them (2026-12-14)
 
 ## 2026-12-13
 

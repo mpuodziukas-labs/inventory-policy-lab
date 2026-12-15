@@ -27,18 +27,18 @@ Counts are from 10 live US-remote Supply Chain / Inventory / Demand Planning Ana
 | Requirement | Seen in | File | Test id | Status |
 |-------------|---------|------|---------|--------|
 | Inventory / safety stock | 10/10 | policy/formulas.py | `tests/test_formulas.py::test_eoq_hand_worked_textbook`, `tests/test_formulas.py::test_safety_stock_worked_example` | PROVEN |
-| Spreadsheets | 10/10 | none | none | GAP |
+| Spreadsheets (gap stays unclaimed, checked by `python3 -m pytest -q tests/test_trace.py`) | 10/10 | none | none | GAP |
 | Forecasting / demand planning: moving average and simple exponential smoothing, rolling-origin backtest, MAE and WAPE per SKU and overall, naive baseline | 9/10 | lab/forecast.py | `tests/test_forecast.py::test_ses_hand_worked`, `tests/test_forecast.py::test_moving_average_hand_worked`, `tests/test_forecast.py::test_rolling_origin_has_no_lookahead`, `tests/test_forecast.py::test_wape_hand_worked`, `tests/test_forecast.py::test_mae_hand_worked`, `tests/test_hand_worked_pipeline.py::test_per_sku_mae_and_wape_hand_worked`, `tests/test_hand_worked_pipeline.py::test_overall_wape_hand_worked` | PROVEN |
-| Stakeholders / cross-functional (docs/recommendation.md is a written output, no test shows it serves a stakeholder) | 9/10 | none | none | GAP |
+| Stakeholders / cross-functional (docs/recommendation.md is a written output, no test shows it serves a stakeholder) (gap stays unclaimed, checked by `python3 -m pytest -q tests/test_trace.py`) | 9/10 | none | none | GAP |
 | Communication: written output, numbers tested; no live presentation | 9/10 | docs/recommendation.md | `tests/test_report.py::test_recommendation_matches_regenerated_numbers` | PARTIAL |
-| Logistics / procurement / supplier management (no supplier data in the source) | 7/10 | none | none | GAP |
-| ERP | 6/10 | none | none | GAP |
+| Logistics / procurement / supplier management (no supplier data in the source) (gap stays unclaimed, checked by `python3 -m pytest -q tests/test_trace.py`) | 7/10 | none | none | GAP |
+| ERP (gap stays unclaimed, checked by `python3 -m pytest -q tests/test_trace.py`) | 6/10 | none | none | GAP |
 | Dashboards / reporting: static report, inline SVG, no external assets | 6/10 | lab/render.py | `tests/test_report.py::test_report_is_static_and_self_contained` | PROVEN |
 | Recommendations / insights: numbers regenerated | 5/10 | docs/recommendation.md | `tests/test_report.py::test_recommendation_matches_regenerated_numbers` | PROVEN |
 | KPIs / metrics: service level, fill rate, stockout weeks, average inventory, turns | 4/10 | policy/simulate.py | `tests/test_simulation.py::test_kpis_hand_worked` | PROVEN |
 | Root cause analysis: demand variability vs lead-time variability decomposition for SKUs that miss target | 4/10 | lab/rootcause.py | `tests/test_rootcause.py::test_variance_decomposition_hand_worked`, `tests/test_render_misses.py::test_recommendation_with_a_miss_renders_the_table_and_count` | PROVEN |
-| A BI tool | 4/10 | none | none | GAP |
-| Financial modelling (only holding and ordering cost assumptions are modelled) | 2/10 | none | none | GAP |
+| A BI tool (gap stays unclaimed, checked by `python3 -m pytest -q tests/test_trace.py`) | 4/10 | none | none | GAP |
+| Financial modelling (only holding and ordering cost assumptions are modelled) (gap stays unclaimed, checked by `python3 -m pytest -q tests/test_trace.py`) | 2/10 | none | none | GAP |
 | Data quality: extract checks | 1/10 | tests/test_data_quality.py | `tests/test_data_quality.py::test_weekly_demand_checks`, `tests/test_extract_checks_fixture.py::test_extract_output_passes_the_data_quality_checks_on_a_small_fixture` | PROVEN |
 
 Gaps are never claimed in the README or the report.
@@ -84,12 +84,12 @@ flowchart LR
 
 ## Standards (fetched 2026-11-17)
 
-| Name | URL | Line relied on | Fetched |
-|------|-----|----------------|---------|
-| EOQ, Business LibreTexts, Introduction to Operations Management, section 9.4 | https://biz.libretexts.org/Courses/Northeast_Wisconsin_Technical_College/Introduction_to_Operations_Management_(NWTC)/09:_Inventory_Management/9.04:_Inventory_Models_for_Certain_Demand_-_Economic_Order_Quantity_(EOQ) | "EOQ=Q*=the square root of 2DS over H" with D demand per year, S order cost per order, H carrying cost per item per year. Worked example D=1500, S=625, H=130 gives Q*=120.1 | 2026-11-17 |
-| Safety stock with demand and lead-time variability, King, "Crack the Code", APICS Magazine, hosted on the MIT 2.810 course site | https://web.mit.edu/2.810/www/files/readings/King_SafetyStock.pdf | "In cases where demand and lead time variability are independent ... and both are normally distributed, the combined safety stock equation becomes" Z times the square root of ((lead time in demand periods x sigma_D squared) + (sigma_LT x D_avg) squared); "the safety stock is Z-score times the square root of the sum of the squares of the individual variabilities". Worked example: Z=1.65, 8/7 weeks, sigma_D=10, sigma_LT=0.07 weeks, D_avg=50 gives 19 rolls (18 with demand variability only) | 2026-11-17 |
-| Reorder point and safety stock definitions, University of Iowa, Dept of Mechanical and Industrial Engineering, Reorder Point slides | https://user.engineering.uiowa.edu/~dbricker/Lecture_Slides/Reorder_Point.pdf | "The re-order point is the sum of the expected lead-time demand and the safety stock." "The safety stock is the product of the safety factor and the standard deviation of lead-time demand." | 2026-11-17 |
-| Forecast error measures and rolling origin, Hyndman and Athanasopoulos, Forecasting: Principles and Practice (3rd ed), section 5.8 | https://otexts.com/fpp3/accuracy.html | "Mean absolute error: MAE = mean(|e_t|)"; "Measures based on percentage errors have the disadvantage of being infinite or undefined if y_t = 0"; "This procedure is sometimes known as evaluation on a rolling forecasting origin" | 2026-11-17 |
+| Name | URL | Line relied on | Fetched | Checked by |
+|------|-----|----------------|---------|------------|
+| EOQ, Business LibreTexts, Introduction to Operations Management, section 9.4 | https://biz.libretexts.org/Courses/Northeast_Wisconsin_Technical_College/Introduction_to_Operations_Management_(NWTC)/09:_Inventory_Management/9.04:_Inventory_Models_for_Certain_Demand_-_Economic_Order_Quantity_(EOQ) | "EOQ=Q*=the square root of 2DS over H" with D demand per year, S order cost per order, H carrying cost per item per year. Worked example D=1500, S=625, H=130 gives Q*=120.1 | 2026-11-17 | `python3 -m pytest -q tests/test_formulas.py` |
+| Safety stock with demand and lead-time variability, King, "Crack the Code", APICS Magazine, hosted on the MIT 2.810 course site | https://web.mit.edu/2.810/www/files/readings/King_SafetyStock.pdf | "In cases where demand and lead time variability are independent ... and both are normally distributed, the combined safety stock equation becomes" Z times the square root of ((lead time in demand periods x sigma_D squared) + (sigma_LT x D_avg) squared); "the safety stock is Z-score times the square root of the sum of the squares of the individual variabilities". Worked example: Z=1.65, 8/7 weeks, sigma_D=10, sigma_LT=0.07 weeks, D_avg=50 gives 19 rolls (18 with demand variability only) | 2026-11-17 | `python3 -m pytest -q tests/test_formulas.py` |
+| Reorder point and safety stock definitions, University of Iowa, Dept of Mechanical and Industrial Engineering, Reorder Point slides | https://user.engineering.uiowa.edu/~dbricker/Lecture_Slides/Reorder_Point.pdf | "The re-order point is the sum of the expected lead-time demand and the safety stock." "The safety stock is the product of the safety factor and the standard deviation of lead-time demand." | 2026-11-17 | `python3 -m pytest -q tests/test_formulas.py` |
+| Forecast error measures and rolling origin, Hyndman and Athanasopoulos, Forecasting: Principles and Practice (3rd ed), section 5.8 | https://otexts.com/fpp3/accuracy.html | "Mean absolute error: MAE = mean(|e_t|)"; "Measures based on percentage errors have the disadvantage of being infinite or undefined if y_t = 0"; "This procedure is sometimes known as evaluation on a rolling forecasting origin" | 2026-11-17 | `python3 -m pytest -q tests/test_forecast.py` |
 
 Where the lab differs from a source:
 
