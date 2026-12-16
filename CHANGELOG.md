@@ -37,6 +37,10 @@
 - fix: other eoq errors keep the SKU, a non-finite order quantity or variance total raises a named ValueError; test: pin eight surviving mutants
 - test: pin seven surviving mutants (zero-demand message for a SKU with some demand, variance total from the lead part, negative reorder point, shortage flag, README byte order mark) and list three proved equivalents
 - docs: receipts label each red-first run and the empty regen diff
+## 2026-12-16
+
+- docs: first-screen if/then block, control map with OSCAL file, plainer README prose
+
 ## Unreleased
 - docs: plain wording in README (2026-12-14)
 - docs: SPEC rows name the command that checks them (2026-12-14)

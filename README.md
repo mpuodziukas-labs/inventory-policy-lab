@@ -1,8 +1,30 @@
 # Inventory Policy Lab
 
-Shows: on one public retail dataset, a method for deriving reorder point, safety stock and order quantity from weekly demand, with formulas tested against hand-worked textbook cases and a seeded simulation of the result. The simulation shows the method lands near its target, not on it, mean achieved cycle service level is 94.0% against a 95% target, and 9 of 40 SKUs miss by more than the 3-point tolerance (results below). Run it in under a minute: `make test`.
+Shows: on one public retail dataset, a method for deriving reorder point, safety stock and order quantity from weekly demand. Formulas are tested against hand-worked textbook cases, and a seeded simulation tests the result. The simulation shows the method lands near its target, not on it. Mean achieved cycle service level is 94.0% against a 95% target. 9 of 40 SKUs miss by more than the 3-point tolerance (results below). Run it in under a minute: `make test`.
 
-A buyer for 40 fast-moving retail SKUs has to decide how much to order, when to reorder and how much safety stock to hold, without carrying more cash in stock than the service target requires. This lab takes 52 weeks of real demand, forecasts it, derives the economic order quantity, reorder point and safety stock for a 95 percent cycle service target, then replays each policy against thousands of simulated weeks with variable lead time to see whether the target is actually met and which SKUs miss it and why.
+<!-- if-then:begin sha=417ec443 -->
+Rejects an inventory change unless tests turn red on each planted formula fault.
+
+| if | then | expect |
+|---|---|---|
+| you want to see eight planted one-line source faults each killed by the test suite | run `python3 mutants.py` | exit 0, last lines below |
+
+```text
+killed   m5 lab/forecast.py: moving average over the oldest window
+killed   m6 lab/forecast.py: exponential smoothing starts at zero
+killed   m7 lab/rootcause.py: demand variance not scaled by lead time
+killed   m8 lab/pipeline.py: review period dropped from the protection interval
+mutants killed 8/8
+```
+
+| caught | limit |
+|---|---|
+| control green; mutants killed 8/8; EOQ without the factor 2 killed; safety stock variance scaled by L squared killed; reorder trigger off by one killed | One year of public retail demand, resampled per SKU. Trend, seasonality and week-to-week correlation are not represented. |
+
+Exit 0 means these checks passed on this repo's own cases. It does not grade any other result.
+<!-- if-then:end -->
+
+A buyer for 40 fast-moving retail SKUs has to decide how much to order, when to reorder and how much safety stock to hold. The buyer should not carry more cash in stock than the service target requires. This lab takes 52 weeks of real demand and forecasts it. It derives the economic order quantity, reorder point and safety stock for a 95 percent cycle service target. It then replays each policy against thousands of simulated weeks with variable lead time. The replay shows whether the target is actually met, and which SKUs miss it and why.
 
 ## Run it in 60 seconds
 
@@ -65,7 +87,7 @@ Service level sensitivity (all 40 SKUs, assumptions in `config.json`):
 ## Honesty Statement
 
 - Demand is real: the UCI Online Retail dataset (Chen, D. (2015), https://doi.org/10.24432/C5BW33, CC BY 4.0), aggregated to ISO weeks for the 40 SKUs with the most weeks of sales.
-- The source has no lead times, ordering costs or holding costs. Lead time (1, 2 or 3 weeks, mean 2, standard deviation 0.5), ordering cost per order (50) and annual holding rate (25 percent of median selling price) are stated assumptions in `config.json`. Change them and `make regen` recomputes everything. The policy numbers show how the method behaves under those assumptions, not what this retailer actually pays.
+- The source has no lead times, ordering costs or holding costs. `config.json` states the assumptions. Lead time is 1, 2 or 3 weeks, with mean 2 and standard deviation 0.5. Ordering cost is 50 per order. The annual holding rate is 25 percent of median selling price. Change them and `make regen` recomputes everything. The policy numbers show how the method behaves under those assumptions, not what this retailer actually pays.
 - The formulas follow published sources listed in `SPEC.md` with the line relied on. Where this lab substitutes something (WAPE for MAPE because weekly demand has zeros) `SPEC.md` says so.
 - Every number in the block above is produced by `make regen` and checked by a test.
 
